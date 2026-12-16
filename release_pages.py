@@ -123,9 +123,9 @@ def page(r):
     stores = ''.join(f'<a href="{e(u)}" target="_blank" rel="noopener noreferrer" class="az-store {c}"><span class="az-icon" aria-hidden="true">{i}&#xFE0E;</span><span class="az-service">{n}</span><span class="az-action">{act} ↗&#xFE0E;</span></a>' for c,i,n,act,u in st)
     mix = f'<span class="mix">{e(r["mix"])}</span>' if r.get('mix') else ''
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(name)} | XEROX</title>
+<title>{e(name)} | Xerox – Official Website</title>
 <meta name="description" content="{e(desc)}"><meta name="theme-color" content="#03070b">
-<meta property="og:type" content="music.song"><meta property="og:site_name" content="Xerox"><meta property="og:title" content="{e(name)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
+<meta property="og:type" content="music.song"><meta property="og:site_name" content="Xerox – Official Website"><meta property="og:title" content="{e(name)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
 <meta property="og:image" content="{cover}"><meta property="og:image:secure_url" content="{cover}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{cover}">
 <link rel="canonical" href="{url}"><meta name="robots" content="index, follow, max-image-preview:large"><link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><script type="application/ld+json">{ld}</script><meta name="site-root" content="/"><script src="../../assets/consent.js" defer></script><script src="../../assets/a11y.js" defer></script><script src="../../assets/tracking.js" defer></script>
