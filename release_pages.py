@@ -28,6 +28,8 @@ RELEASES = [
          blurb='Xerox & Illumination reworked by Spectra Sonics and Tsuyoshi Suzuki.', tags='#Xerox #Illumination #NightShift #SpectraSonics #TsuyoshiSuzuki'),
 ]
 
+LINKS = {'fire': {'apple': 'https://music.apple.com/us/album/fire/6795716982?i=6795716986', 'yt': 'VhUpUI4-buY', 'ytm': None, 'amazon': 'https://music.amazon.com/albums/B0HC1D4T74?trackAsin=B0HC1GC5YD', 'deezer': 'https://www.deezer.com/track/3137887011', 'tidal': 'https://listen.tidal.com/track/547305383'}, 'seven-gates': {'apple': 'https://music.apple.com/us/album/seven-gates/1455445590?i=1455445592', 'yt': 'gniynHzInSg', 'ytm': None, 'amazon': 'https://music.amazon.com/albums/B07PJZG72K?trackAsin=B07PFM7WJ9', 'deezer': 'https://www.deezer.com/track/644752762', 'tidal': 'https://listen.tidal.com/track/105376203'}, 'inspace': {'apple': 'https://music.apple.com/us/album/inspace/6781843544?i=6781843546', 'yt': 'c-Dhg-aEJ3Y', 'ytm': 'hkNE-5XPKrE', 'amazon': 'https://music.amazon.com/albums/B0H5ZW9VJV?trackAsin=B0H5YN1Y43', 'deezer': 'https://www.deezer.com/track/3200159051', 'tidal': 'https://listen.tidal.com/track/534721699'}, 'gravity-waves': {'apple': 'https://music.apple.com/us/album/gravity-waves-infected-mushroom-2017-remix/1518153468?i=1518153469', 'yt': 'hzwvm4fdm6Q', 'ytm': 'qG79ur_-Mew', 'amazon': 'https://music.amazon.com/albums/B088PDQH31?trackAsin=B088PDLWQS', 'deezer': 'https://www.deezer.com/track/990141832', 'tidal': 'https://listen.tidal.com/track/144857006'}, '3d': {'apple': 'https://music.apple.com/us/album/3d/6779731871?i=6779732084', 'yt': 'eWJT4XNTEKk', 'ytm': 'eWJT4XNTEKk', 'amazon': 'https://music.amazon.com/albums/B0H51PSNXN?trackAsin=B0H51VSRLG', 'deezer': 'https://www.deezer.com/track/957807792', 'tidal': 'https://listen.tidal.com/track/533069792'}, 'night-shift': {'apple': 'https://music.apple.com/us/album/night-shift-spectra-sonics-tsuyoshi-suzuki-remix/6794360885?i=6794360886', 'yt': 'K4osu5tGxmE', 'ytm': 'K4osu5tGxmE', 'amazon': 'https://music.amazon.com/albums/B0HBCV8JQN?trackAsin=B0HBCY4KX1', 'deezer': None, 'tidal': 'https://listen.tidal.com/track/546067721'}}
+
 CSS = """
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#03070b;color:#eef5fa;font-family:"Space Grotesk",Arial,sans-serif;line-height:1.6}
@@ -48,7 +50,7 @@ a{color:inherit;text-decoration:none}
 .az-store:hover{background:#fff;transform:translateY(-2px)}
 .az-store:focus-visible{outline:3px solid #a6e2ff;outline-offset:3px}
 .az-icon{font-family:Arial,sans-serif;font-size:27px;flex:0 0 28px;text-align:center;font-weight:bold}
-.az-spotify .az-icon{color:#168c45}.az-beatport .az-icon{color:#12895c}
+.az-spotify .az-icon{color:#168c45}.az-beatport .az-icon{color:#12895c}.az-apple .az-icon,.az-itunes .az-icon{color:#dc4266}.az-youtube .az-icon,.az-ytm .az-icon{color:#e92835;font-size:23px}.az-amazon .az-icon{color:#1a98ff}.az-deezer .az-icon{color:#a238ff}.az-tidal .az-icon{color:#111}
 .az-service{font-size:18px;line-height:1.35;letter-spacing:-.5px;font-weight:600;flex:1;min-width:0}
 .az-action{flex:0 1 auto;max-width:42%;font-size:12px;line-height:1.5;color:#3d4956;border:1px solid #adb5bd;padding:7px 9px;border-radius:3px;text-align:center}
 .page-share{width:100%;margin:12px 0;padding:18px 12px;border:1px solid rgba(255,255,255,.15);border-radius:14px;color:#eef5fa;background:rgba(20,32,45,.91)}
@@ -72,7 +74,7 @@ a{color:inherit;text-decoration:none}
 .page-share-status{font-size:12px;text-align:center;margin:10px 0 0;min-height:16px}.page-share-status:empty{display:none}
 .az-print-url{display:none}
 .az-preview{display:grid;gap:10px;margin-top:12px;min-width:0}
-.az-preview iframe{display:block;border:0;width:100%;max-width:100%;border-radius:10px;background:#111}
+.az-preview .az-video{height:auto;aspect-ratio:16/9}.az-preview iframe{display:block;border:0;width:100%;max-width:100%;border-radius:10px;background:#111}
 .az-footer{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;color:#d6e0e9;padding:24px 8px 0}
 .az-footer>a{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:14px;color:#eef5f8}
 .az-footer>span{font-size:12px;letter-spacing:.04em}
@@ -105,6 +107,13 @@ def page(r):
     cover = f"{SITE}/assets/releases/{r['slug']}.jpg"
     q = quote
     post = f"{name} ✨\n\n{r['blurb']}\n\n{url}\n\n{r['tags']}"
+    L = LINKS[r['slug']]
+    st = [('az-beatport','b','Beatport','Download',r['bp']),('az-spotify','♫','Spotify','Stream',r['sp']),('az-apple','♫','Apple Music','Stream',L['apple']),('az-itunes','♪','iTunes','Download',L['apple']+('&' if '?' in L['apple'] else '?')+'app=itunes'),('az-youtube','▶','YouTube','Watch','https://www.youtube.com/watch?v='+L['yt'])]
+    if L.get('ytm'): st.append(('az-ytm','▶','YouTube Music','Stream','https://music.youtube.com/watch?v='+L['ytm']))
+    if L.get('amazon'): st.append(('az-amazon','a','Amazon Music','Stream',L['amazon']))
+    if L.get('deezer'): st.append(('az-deezer','≋','Deezer','Stream',L['deezer']))
+    if L.get('tidal'): st.append(('az-tidal','◆','TIDAL','Stream',L['tidal']))
+    stores = ''.join(f'<a href="{e(u)}" target="_blank" rel="noopener noreferrer" class="az-store {c}"><span class="az-icon" aria-hidden="true">{i}&#xFE0E;</span><span class="az-service">{n}</span><span class="az-action">{act} ↗&#xFE0E;</span></a>' for c,i,n,act,u in st)
     mix = f'<span class="mix">{e(r["mix"])}</span>' if r.get('mix') else ''
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(name)} | XEROX</title>
@@ -121,10 +130,7 @@ def page(r):
 <a class="az-brand" href="../../"><img src="../../assets/xerox-logo.png" alt="XEROX" width="974" height="159"></a>
 <img class="az-cover" src="../../assets/releases/{r['slug']}.jpg" alt="{e(full)} artwork" width="600" height="600" fetchpriority="high">
 <div class="az-heading"><p>{e(r['artist'])}</p><h1>{e(r['title'])}</h1>{mix}<span>Choose your music service</span></div>
-<nav class="az-stores" aria-label="Listen to {e(r['title'])}">
-<a href="{r['bp']}" target="_blank" rel="noopener noreferrer" class="az-store az-beatport"><span class="az-icon" aria-hidden="true">b</span><span class="az-service">Beatport</span><span class="az-action">Download ↗&#xFE0E;</span></a>
-<a href="{r['sp']}" target="_blank" rel="noopener noreferrer" class="az-store az-spotify"><span class="az-icon" aria-hidden="true">♫&#xFE0E;</span><span class="az-service">Spotify</span><span class="az-action">Stream ↗&#xFE0E;</span></a>
-</nav>
+<nav class="az-stores" aria-label="Listen to {e(r['title'])}">{stores}</nav>
 <section class="page-share" aria-label="Share this release">
 <p class="page-share-title">{SVG_SHARE}Share this release</p>
 <div class="release-share-preview"><img src="../../assets/releases/{r['slug']}.jpg" alt="" loading="lazy"><div><strong>{e(name)}</strong><p>{e(desc)}</p><small>XEROXMUSIC.COM</small></div></div>
@@ -141,7 +147,7 @@ def page(r):
 <p class="page-share-status" id="share-status" role="status" aria-live="polite"></p>
 </section>
 <p class="az-print-url">{url}</p>
-<section class="az-preview" aria-label="Preview {e(r['title'])}"><iframe title="{e(r['title'])} on Spotify" src="https://open.spotify.com/embed/{r['embed']}?utm_source=generator&amp;theme=0" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></section>
+<section class="az-preview" aria-label="Preview {e(r['title'])}"><iframe title="{e(r['title'])} on Spotify" src="https://open.spotify.com/embed/{r['embed']}?utm_source=generator&amp;theme=0" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe><iframe class="az-video" title="{e(name)} on YouTube" src="https://www.youtube-nocookie.com/embed/{LINKS[r['slug']]['yt']}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></section>
 <footer class="az-footer"><a href="../">← All releases</a><a href="../../">More from Xerox ↗&#xFE0E;</a><span>{e(r['label'])} · {r['date']}</span><a href="../../">© 2026 Xerox / HOMmega Productions</a><span class="dev">Developed by <a href="mailto:rafi.osmo@gmail.com">OSMO Software</a></span></footer>
 </main></div>
 <script>{JS}</script>
