@@ -162,6 +162,12 @@ for k in ['en','he']:
         e=soup.new_tag('a',href=pdfa['href'],download=pdfa['download']); e['class']='tab-epk'; e['type']='application/pdf'; e.string='EPK ↓'
         tb.append(e)
         soup.find('header').insert_after(tb)
+        if sub=='music/':
+            from release_pages import RELEASES
+            cards=''.join(f'<article class="release"><a class="art" href="{R}releases/{x["slug"]}/" aria-label="{x["title"]}"><img src="{R}assets/releases/{x["slug"]}.jpg" alt="{x["title"]} cover artwork" loading="lazy" width="600" height="600"><span class="play">↗</span></a><p class="eyebrow">{x["date"][:4]} · {x["label"]}</p><h3 dir="ltr">{x["title"]}</h3><p dir="ltr">{x["artist"]}</p><a class="text-link" href="{R}releases/{x["slug"]}/">{"Listen & share ↗" if k=="en" else "להאזנה ושיתוף ↗"}</a></article>' for x in RELEASES)
+            head = '<p class="eyebrow"><b>02</b> — Releases</p><div class="section-title"><h2>RELEASES.</h2></div><p class="seo-intro">One page per release — choose your music service, preview it and share it.</p>' if k=='en' else '<p class="eyebrow"><b>02</b> — ריליסים</p><div class="section-title"><h2>ריליסים.</h2></div><p class="seo-intro">דף לכל ריליס — בחרו שירות מוזיקה, האזינו ושתפו.</p>'
+            sec=BeautifulSoup(f'<section id="releases" class="section wrap">{head}<div class="releases featured">{cards}</div></section>','html.parser')
+            soup.find('section',id='music').insert_after(sec)
         sk=soup.find('a',class_='skip'); sk['href']='#main'; main['id']='main'
         ls=soup.find('div',class_='language-switch').find_all('a')
         ls[0]['href']=(R+sub) or './'; ls[1]['href']=R+'he/'+sub
