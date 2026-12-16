@@ -33,7 +33,7 @@ def accessibility(k):
                 'An accessibility menu (the round blue button at the bottom of each page) to enlarge text, switch to high contrast or a light background, highlight links, use a readable font, stop animations and enlarge the cursor.',
             ])),
             ('Known limitations', _ul([
-                'Embedded players (Spotify, YouTube) and external sites we link to (Beatport, Apple Music and other stores) are operated by third parties, and their accessibility is not under our control.',
+                'Embedded players (Spotify, YouTube, SoundCloud) and external sites we link to (Beatport, Apple Music and other stores) are operated by third parties, and their accessibility is not under our control.',
                 'The downloadable PDF press kit is a visual copy of this website and may not be fully accessible. All of its content is available in accessible form on the website itself.',
             ])),
             ('How we checked', _p(['The site was checked with automated accessibility tools (Google Lighthouse) and reviewed with keyboard navigation in current versions of Chrome, Safari and Firefox on desktop and mobile.'])),
@@ -60,7 +60,7 @@ def accessibility(k):
                 'תפריט נגישות (הכפתור הכחול העגול בתחתית כל עמוד) להגדלת טקסט, ניגודיות גבוהה או רקע בהיר, הדגשת קישורים, גופן קריא, עצירת אנימציות והגדלת הסמן.',
             ])),
             ('מגבלות ידועות', _ul([
-                'נגנים מוטמעים (Spotify, יוטיוב) ואתרים חיצוניים שאליהם אנו מקשרים (Beatport, Apple Music וחנויות נוספות) מופעלים על ידי צדדים שלישיים, והנגישות שלהם אינה בשליטתנו.',
+                'נגנים מוטמעים (Spotify, יוטיוב, SoundCloud) ואתרים חיצוניים שאליהם אנו מקשרים (Beatport, Apple Music וחנויות נוספות) מופעלים על ידי צדדים שלישיים, והנגישות שלהם אינה בשליטתנו.',
                 'ערכת העיתונות להורדה (PDF) היא עותק חזותי של האתר ועשויה שלא להיות נגישה במלואה. כל התוכן שלה זמין בצורה נגישה באתר עצמו.',
             ])),
             ('איך בדקנו', _p(['האתר נבדק בכלים אוטומטיים לבדיקת נגישות (Google Lighthouse) ובניווט מקלדת בגרסאות עדכניות של Chrome, Safari ו־Firefox במחשב ובנייד.'])),
@@ -83,7 +83,8 @@ def privacy(k):
                 ('_ga, _ga_*', 'Google Analytics', 'Analytics — counts visits and pages viewed (only with consent)', 'Up to 2 years'),
                 ('_gcl_au', 'Google Ads', 'Marketing — measures ad campaigns (only with consent)', '3 months'),
                 ('_fbp', 'Meta (Facebook / Instagram)', 'Marketing — measures ad campaigns (only with consent)', '3 months'),
-                ('Various', 'Spotify, YouTube', 'Media — set by the players on release pages (only with consent or when you press “Show player”)', 'Set by the provider')]
+                ('Various', 'Spotify, YouTube', 'Media — set by the players on release pages (only with consent or when you press “Show player”)', 'Set by the provider'),
+                ('Various', 'SoundCloud', 'Media — set by the SoundCloud player shown on the Listen page, which loads with that page', 'Set by the provider')]
         body = [
             ('Who we are', _p([f'This website is operated by {OWNER[0]}. For any privacy question or request, contact us at {mail}.'])),
             ('What information we collect', _ul([
@@ -92,7 +93,7 @@ def privacy(k):
                 '<strong>Technical data.</strong> The site is hosted on GitHub Pages. GitHub may log technical data such as your IP address for security and to deliver the site, under GitHub’s own privacy statement.',
                 '<strong>Settings in your browser.</strong> Your cookie choice and accessibility settings are stored only in your browser and are not sent to us.',
                 '<strong>Analytics and marketing — only with your consent.</strong> If you allow them, Google Analytics, Google Ads and the Meta Pixel collect information such as pages viewed, approximate location, device and browser, and clicks on store links, so we can understand traffic and measure promotion campaigns.',
-                '<strong>Embedded players — only with your consent.</strong> Spotify and YouTube players are loaded only if you allow media cookies or press “Show player”. These providers may then collect data under their own policies.',
+                '<strong>Embedded players — only with your consent.</strong> Spotify and YouTube players are loaded only if you allow media cookies or press “Show player” / “Play”. The SoundCloud player on the Listen page loads together with that page. These providers may collect data under their own policies.',
             ])),
             ('Why we use it', _ul(['To run and secure the website.', 'To reply to booking and other enquiries.', 'With your consent: to measure visits and the results of marketing campaigns.'])),
             ('Sharing and transfers', _p(['We do not sell personal information. Data is processed by the service providers named above (GitHub, Google, Meta, Spotify), some of which are located outside Israel, including in the United States, under their own privacy and data-protection terms.'])),
@@ -110,7 +111,8 @@ def privacy(k):
             ('_ga, _ga_*', 'Google Analytics', 'סטטיסטיקה — ספירת כניסות ועמודים (רק בהסכמה)', 'עד שנתיים'),
             ('_gcl_au', 'Google Ads', 'שיווק — מדידת קמפיינים (רק בהסכמה)', '3 חודשים'),
             ('_fbp', 'Meta (פייסבוק / אינסטגרם)', 'שיווק — מדידת קמפיינים (רק בהסכמה)', '3 חודשים'),
-            ('שונות', 'Spotify, יוטיוב', 'מדיה — נשמרות על ידי הנגנים בדפי הריליסים (רק בהסכמה או בלחיצה על „הצגת הנגן”)', 'לפי הספק')]
+            ('שונות', 'Spotify, יוטיוב', 'מדיה — נשמרות על ידי הנגנים בדפי הריליסים (רק בהסכמה או בלחיצה על „הצגת הנגן”)', 'לפי הספק'),
+            ('שונות', 'SoundCloud', 'מדיה — נשמרות על ידי נגן SoundCloud שבדף ההאזנה, שנטען יחד עם הדף', 'לפי הספק')]
     body = [
         ('מי אנחנו', _p([f'האתר מופעל על ידי {OWNER[1]}. לכל שאלה או בקשה בנושא פרטיות אפשר לפנות אלינו בכתובת {mail}.'])),
         ('איזה מידע נאסף', _ul([
@@ -119,7 +121,7 @@ def privacy(k):
             '<strong>מידע טכני.</strong> האתר מאוחסן ב־GitHub Pages. GitHub עשויה לתעד מידע טכני כמו כתובת IP לצורכי אבטחה והצגת האתר, לפי מדיניות הפרטיות שלה.',
             '<strong>הגדרות בדפדפן.</strong> בחירת העוגיות והגדרות הנגישות נשמרות רק בדפדפן שלכם ואינן נשלחות אלינו.',
             '<strong>סטטיסטיקה ושיווק — רק בהסכמתכם.</strong> אם תאשרו, Google Analytics, ‏Google Ads ו־Meta Pixel יאספו מידע כמו עמודים שנצפו, מיקום משוער, סוג מכשיר ודפדפן ולחיצות על קישורי חנויות, כדי שנבין את התנועה באתר ונמדוד קמפיינים.',
-            '<strong>נגנים מוטמעים — רק בהסכמתכם.</strong> נגני Spotify ויוטיוב נטענים רק אם אישרתם עוגיות מדיה או לחצתם על „הצגת הנגן”. ספקים אלה עשויים לאסוף מידע לפי המדיניות שלהם.',
+            '<strong>נגנים מוטמעים — רק בהסכמתכם.</strong> נגני Spotify ויוטיוב נטענים רק אם אישרתם עוגיות מדיה או לחצתם על „הצגת הנגן” / „נגנו”. נגן SoundCloud שבדף ההאזנה נטען יחד עם הדף. ספקים אלה עשויים לאסוף מידע לפי המדיניות שלהם.',
         ])),
         ('למה אנחנו משתמשים במידע', _ul(['כדי להפעיל ולאבטח את האתר.', 'כדי לענות לפניות בנושא הופעות ופניות אחרות.', 'בהסכמתכם: כדי למדוד כניסות ותוצאות של קמפיינים שיווקיים.'])),
         ('שיתוף והעברה', _p(['איננו מוכרים מידע אישי. המידע מעובד על ידי נותני השירות שצוינו (GitHub, ‏Google, ‏Meta, ‏Spotify), שחלקם נמצאים מחוץ לישראל, כולל בארצות הברית, בהתאם לתנאי הפרטיות והגנת המידע שלהם.'])),
