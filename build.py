@@ -33,8 +33,8 @@ def card(r, i, P, sizes):
 
 T = {
  'en': dict(
-   lang='en', dir='', P='', title='Xerox – Official Website | Psytrance Pioneer &amp; HOMmega Co-Founder',
-   desc='Official website of Xerox (Moshe Keinan), psytrance pioneer since 1996 and co-founder of HOMmega Productions. New releases, music, live sets and booking.',
+   lang='en', dir='', P='', title='Xerox – Official Website | Psytrance Pioneer, Producer &amp; DJ',
+   desc='Official website of Xerox (Moshe Keinan), psytrance pioneer, producer and DJ since 1996. New releases, music, live sets and booking.',
    pdf='Xerox-EPK-2026.pdf', pdfaria='Download the Xerox EPK as PDF',
    skip='Skip to content', brand='XEROX', brandsub='EPK / 2026', menu='Menu', navlabel='Main navigation',
    nav=['About', 'Music', 'Listen', 'Label', 'Booking ↗', 'Download EPK ↓'], langlabel='Select language',
@@ -65,8 +65,8 @@ T = {
    foot=[('Spotify ↗', SP), ('Beatport ↗', BPA), ('SoundCloud ↗', SC)], top='Back to top ↑',
    sizes1='(max-width:700px) 42vw, (max-width:1000px) 32vw, 33vw'),
  'he': dict(
-   lang='he', dir=' dir="rtl"', P='../', title='Xerox – האתר הרשמי | חלוץ הפסייטראנס ומייסד HOMmega',
-   desc='האתר הרשמי של Xerox (משה קינן), חלוץ הפסייטראנס מאז 1996 ומייסד שותף של HOMmega Productions. ריליסים חדשים, מוזיקה, סטים והזמנת הופעות.',
+   lang='he', dir=' dir="rtl"', P='../', title='Xerox – האתר הרשמי | חלוץ הפסייטראנס, מפיק ודי־ג׳יי',
+   desc='האתר הרשמי של Xerox (משה קינן), חלוץ הפסייטראנס, מפיק ודי־ג׳יי מאז 1996. ריליסים חדשים, מוזיקה, סטים והזמנת הופעות.',
    pdf='Xerox-EPK-2026-HE.pdf', pdfaria='הורדת ערכת העיתונות של Xerox בקובץ PDF',
    skip='דילוג לתוכן', brand='XEROX', brandsub='ערכת עיתונות / 2026', menu='תפריט', navlabel='ניווט ראשי',
    nav=['אודות', 'מוזיקה', 'האזנה', 'לייבל', 'הזמנת הופעות ↗', 'הורדת EPK ↓'], langlabel='בחירת שפה',
