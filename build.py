@@ -182,7 +182,7 @@ for k in ['en','he']:
             from release_pages import RELEASES as RL
             def rc(x,i,dup):
                 h=' aria-hidden="true" tabindex="-1"' if dup else ''
-                return f'<a class="rel-card" href="{R}releases/{x["slug"]}/" style="--b:-{i*0.9:.1f}s"{h}><img src="{R}assets/releases/{x["slug"]}.jpg" alt="{"" if dup else x["title"]+" cover artwork"}" width="600" height="600" loading="lazy"><strong>{x["title"]}</strong><small>{x["artist"]}</small></a>'
+                return f'<a class="rel-card" href="{R}releases/{x["slug"]}/" style="--b:-{i*0.9:.1f}s"{h}><img src="{R}assets/releases/{x["slug"]}-360.webp" alt="{"" if dup else x["title"]+" cover artwork"}" width="360" height="360" loading="lazy" decoding="async"><strong>{x["title"]}</strong><small>{x["artist"]}</small></a>'
             cards=''.join(rc(x,i,False) for i,x in enumerate(RL))+''.join(rc(x,i+6,True) for i,x in enumerate(RL))
             lab=('Latest releases','All releases ↗') if k=='en' else ('ריליסים','לכל הריליסים ↗')
             strip=BeautifulSoup(f'<section class="rel-float" aria-label="{lab[0]}"><div class="wrap rel-head"><p class="eyebrow gold">{lab[0]}</p><a href="{R}{L}releases/">{lab[1]}</a></div><div class="rel-strip"><div class="rel-track">{cards}</div></div></section>','html.parser')
