@@ -1,0 +1,109 @@
+import json, html
+BP = 'https://www.beatport.com/'
+SP = 'https://open.spotify.com/artist/1Ug0v7nUCFHnGOpWUfOBjr'
+BPA = BP + 'artist/xerox/6337'
+HOM = BP + 'search/labels?q=HOMmega'
+VM_SC = 'https://soundcloud.com/vertical-mode'
+PRESS = 'https://psymedia.co.za/?p=133793'
+
+latest = [
+    dict(n=4, t='One Step Forward', y=('Oct 2026', 'אוקטובר 2026'), l='Phantasm Records', by=('Zodiac (IL), Virtuart, Mindfield &amp; Xerox', 'Zodiac (IL), Virtuart, Mindfield ו־Xerox'), url=BP + 'release/one-step-forward/7564385'),
+    dict(n=5, t='We Will Never Stop Dancing', y=('Oct 2026', 'אוקטובר 2026'), l='MFG Music', by=('MFG, Wonder, Atmik, Xerox &amp; more', 'MFG, Wonder, Atmik, Xerox ועוד'), url=BP + 'release/we-will-never-stop-dancing/7606416'),
+    dict(n=6, t='Divinity Sessions Vol. 2', y=('Jun 2026', 'יוני 2026'), l='Divinity Records', by=('Featuring Xerox — Inspace', 'כולל את Inspace של Xerox'), url=BP + 'release/divinity-sessions-compiled-by-psytrax-visua-vol-2/6904914'),
+]
+top = [
+    dict(n=1, t='Gravity Waves (Infected Mushroom 2017 Remix)', y=('2017', '2017'), l='Mushroom Touring Inc.', by=('Xerox &amp; Infected Mushroom', 'Xerox ו־Infected Mushroom'), sup=('#1 in Xerox’s Beatport Top 10 — 2.5M+ Spotify plays', 'מקום 1 בטופ 10 של Xerox ב־Beatport — יותר מ־2.5 מיליון השמעות ב־Spotify'), url=BP + 'track/gravity-waves/18435956'),
+    dict(n=2, t='3D (Original Mix)', y=('2004', '2004'), l='HOMmega Productions', by=('Xerox &amp; Illumination', 'Xerox ו־Illumination'), sup=('#2 in Xerox’s Beatport Top 10', 'מקום 2 בטופ 10 של Xerox ב־Beatport'), url=BP + 'track/3d/13596957'),
+    dict(n=3, t='Night Shift (Spectra Sonics &amp; Tsuyoshi Suzuki Remix)', y=('2024', '2024'), l='HOMmega Productions', by=('Xerox &amp; Illumination', 'Xerox ו־Illumination'), sup=('#3 in Xerox’s Beatport Top 10', 'מקום 3 בטופ 10 של Xerox ב־Beatport'), url=BP + 'track/night-shift/18645200'),
+]
+
+def card(r, i, P, sizes):
+    listen = 'Listen ↗' if i == 0 else 'להאזנה ↗'
+    aria = ('Listen to ' if i == 0 else 'האזנה ל־') + r['t']
+    alt = r['t'] + (' cover artwork' if i == 0 else ' — עטיפת הריליס')
+    h3dir = '' if i == 0 else ' dir="ltr"'
+    sup = f'<p class="support">{r["sup"][i]}</p>' if 'sup' in r else ''
+    return (f'<article class="release"><a class="art" href="{r["url"]}" target="_blank" rel="noopener noreferrer" aria-label="{aria}">'
+            f'<img src="{P}assets/cover-{r["n"]}-640.webp" srcset="{P}assets/cover-{r["n"]}-320.webp 320w, {P}assets/cover-{r["n"]}-640.webp 640w" sizes="{sizes}" alt="{alt}" loading="lazy" width="640" height="640" decoding="async"><span class="play">↗</span></a>'
+            f'<p class="eyebrow">{r["y"][i]} · {r["l"]}</p><h3{h3dir}>{r["t"]}</h3><p>{r["by"][i]}</p>{sup}'
+            f'<a class="text-link" href="{r["url"]}" target="_blank" rel="noopener noreferrer">{listen}</a></article>')
+
+T = {
+ 'en': dict(
+   lang='en', dir='', P='', title='Xerox | Electronic Press Kit (EPK), Music &amp; Booking',
+   desc='Official Xerox electronic press kit (EPK): biography, psytrance releases, signature tracks, label and booking contacts.',
+   pdf='Xerox-EPK-2026.pdf', pdfaria='Download the Xerox EPK as PDF',
+   skip='Skip to content', brand='XEROX', brandsub='EPK / 2026', menu='Menu', navlabel='Main navigation',
+   nav=['About', 'Music', 'Listen', 'Label', 'Booking ↗', 'Download PDF ↓'], langlabel='Select language',
+   eyebrow='Psytrance pioneer · Producer · DJ', h1='XEROX<span class="dot">.</span>', genre='PSYTRANCE / FULL-ON / PROGRESSIVE',
+   intro='Psychedelic storytelling.<br>Dancefloor energy.', b1='Explore the music ↗', b2='Book Xerox', b3='↓ Download PDF',
+   portraitalt='Portrait of Xerox (Moshe Keinan)', caption='THE SOUND. THE STORY. THE ARTIST.',
+   stats=[('Producing since', '1997', ''), ('Catalogue', '500+', 'releases &amp; remixes'), ('Streams', '6M+', ''), ('Home label', 'HOMMEGA', 'co-founder · Head of A&amp;R')],
+   s1='About the artist', h2a='XEROX<br>BIOGRAPHY.', large='Goa roots.<br>Full-on power.<br>Progressive precision.',
+   prose=['With nearly three decades at the forefront of psychedelic trance, Xerox (Moshe Keinan) is one of the genre’s most influential pioneers. Since 1997, his distinctive sound has helped shape the evolution of psytrance, from its Goa roots to modern full-on and progressive sounds.', 'Co-founder and Head of A&amp;R at the legendary HOMmega Productions, Xerox has released over 500 tracks and remixes across leading labels including TIP, Iboga, Black Hole, Armada and Spin Twist.', 'From timeless classics like <em>Science Is God</em> and <em>Gravity Waves</em> to internationally acclaimed projects Xerox &amp; Illumination and Vertical Mode, his career spans nine studio albums, multiple Beatport #1 hits and over six million streams.', 'Having performed at iconic destinations including Boom Festival, Ozora Festival and London’s Brixton Academy, Xerox continues to deliver powerful, cutting-edge psychedelic experiences to dancefloors worldwide.', 'With new solo material on the horizon, Xerox is writing the next chapter of an extraordinary musical legacy.'],
+   livealt='Gold-toned artwork of Xerox', collab='Key collaborators',
+   s2='Music', h2b='MUSIC &amp;<br>RELEASES.', full='Full catalogue ↗',
+   seo='Discover Xerox’s psytrance, full-on and progressive releases — from the Infected Mushroom remix of Gravity Waves to his newest records. Listen on Spotify and Beatport.',
+   lab1='Latest releases', lab2='Beatport top tracks',
+   note='Across 500+ releases, Xerox’s music has passed 6 million streams — <em>Gravity Waves (Infected Mushroom 2017 Remix)</em> alone has more than 2.5 million plays on Spotify.',
+   relon='Released on',
+   s3='Listen &amp; watch', h2c='SIGNATURE TRACKS.', mixalt='Xerox artwork', mixspan='PLAY ON SPOTIFY ↗',
+   mixeye='Spotify · 2.5M+ plays', mixh3='GRAVITY WAVES<br>INFECTED MUSHROOM REMIX',
+   mixp='The 2017 Infected Mushroom remix of Xerox’s Freestyle classic — his most-played track, with more than 2.5 million plays on Spotify.',
+   mixbtn='Listen on Spotify ↗', roweye='SoundCloud · Vertical Mode', rowh3='Vertical Mode on SoundCloud', rowa='Listen on SoundCloud ↗',
+   s4='Projects &amp; label', p1eye='Project · with Volcano', p1p='Xerox’s project with Volcano — one of the leading acts of the progressive psytrance era, with a long run of Beatport #1 hits from 2013 to today.', p1a='Listen to Vertical Mode ↗',
+   p2eye='Label · Co-founder · Head of A&amp;R', p2p='The label Xerox co-founded with the late Eyal Yankovich — a home of Israeli psytrance whose late-’90s sound he helped define, and where he still leads A&amp;R today.', sig='Signature records', p2a='Discover HOMmega ↗',
+   s5='Support &amp; press', supeye='Remixed by &amp; collaborated with', quote='“Only hard work brings success.”', qp='Xerox in conversation with Psymedia on Vertical Mode and three decades in psytrance.', qa='Read the interview ↗',
+   s6='Booking', h2d='LET’S MAKE<br>SOME NOISE<span class="dot">.</span>', bookp='Book Xerox.',
+   bk1eye='Booking', bk1='Booking email — to be added', bk2eye='Label &amp; artist', bk2b='Xerox on Beatport ↗',
+   foot=[('Spotify ↗', SP), ('Beatport ↗', BPA), ('Vertical Mode ↗', VM_SC)], top='Back to top ↑',
+   sizes1='(max-width:700px) 42vw, (max-width:1000px) 32vw, 33vw'),
+ 'he': dict(
+   lang='he', dir=' dir="rtl"', P='../', title='Xerox | ערכת עיתונות אלקטרונית (EPK) והזמנת הופעות',
+   desc='ערכת העיתונות הרשמית של Xerox: ביוגרפיה, ריליסים בפסייטראנס, טראקים מזוהים, לייבל ופרטי הזמנת הופעות.',
+   pdf='Xerox-EPK-2026-HE.pdf', pdfaria='הורדת ערכת העיתונות של Xerox בקובץ PDF',
+   skip='דילוג לתוכן', brand='XEROX', brandsub='ערכת עיתונות / 2026', menu='תפריט', navlabel='ניווט ראשי',
+   nav=['אודות', 'מוזיקה', 'האזנה', 'לייבל', 'הזמנת הופעות ↗', 'הורדת PDF ↓'], langlabel='בחירת שפה',
+   eyebrow='חלוץ הפסייטראנס · מפיק · די־ג׳יי', h1='XEROX<span class="dot">.</span>', genre='פסייטראנס / פול־און / פרוגרסיב',
+   intro='סיפור פסיכדלי.<br>אנרגיה של רחבת הריקודים.', b1='גלו את המוזיקה ↗', b2='הזמנת הופעות', b3='↓ הורדת PDF',
+   portraitalt='דיוקן של Xerox (משה קינן)', caption='הסאונד. הסיפור. האמן.',
+   stats=[('מפיק מאז', '1997', ''), ('קטלוג', '500+', 'ריליסים ורמיקסים'), ('השמעות', '6M+', ''), ('לייבל הבית', 'HOMMEGA', 'מייסד שותף · ראש A&amp;R')],
+   s1='על האמן', h2a='XEROX<br>ביוגרפיה.', large='שורשי גואה.<br>עוצמת פול־און.<br>דיוק פרוגרסיבי.',
+   prose=['עם כמעט שלושה עשורים בחזית הטראנס הפסיכדלי, Xerox (משה קינן) הוא מהחלוצים המשפיעים ביותר בז׳אנר. מאז 1997 הסאונד הייחודי שלו עזר לעצב את התפתחות הפסייטראנס — משורשי הגואה ועד הפול־און והפרוגרסיב של היום.', 'כמייסד שותף וראש מחלקת A&amp;R בלייבל האגדי HOMmega Productions, Xerox הוציא יותר מ־500 טראקים ורמיקסים בלייבלים מובילים, ביניהם TIP,\u200f Iboga,\u200f Black Hole,\u200f Armada ו־Spin Twist.', 'מקלאסיקות על־זמניות כמו <em dir="ltr">Science Is God</em> ו־<em dir="ltr">Gravity Waves</em> ועד הפרויקטים המוערכים בעולם Xerox &amp; Illumination ו־Vertical Mode — הקריירה שלו כוללת תשעה אלבומי אולפן, כמה מקומות ראשונים ב־Beatport ויותר משישה מיליון השמעות.', 'אחרי הופעות במקומות אייקוניים כמו Boom Festival,\u200f Ozora Festival ו־Brixton Academy בלונדון, Xerox ממשיך להביא לרחבות ברחבי העולם חוויות פסיכדליות עוצמתיות וחדשניות.', 'עם חומרי סולו חדשים בדרך, Xerox כותב את הפרק הבא במורשת מוזיקלית יוצאת דופן.'],
+   livealt='יצירה בגוני זהב של Xerox', collab='שיתופי פעולה מרכזיים',
+   s2='מוזיקה', h2b='מוזיקה<br>וריליסים.', full='לקטלוג המלא ↗',
+   seo='גלו את הריליסים של Xerox בפסייטראנס, פול־און ופרוגרסיב — מהרמיקס של Infected Mushroom ל־Gravity Waves ועד היציאות החדשות. האזינו ב־Spotify וב־Beatport.',
+   lab1='הריליסים האחרונים', lab2='הטראקים המובילים ב־Beatport',
+   note='על פני יותר מ־500 ריליסים, המוזיקה של Xerox עברה 6 מיליון השמעות — ול־<em dir="ltr">Gravity Waves (Infected Mushroom 2017 Remix)</em> לבדו יש יותר מ־2.5 מיליון השמעות ב־Spotify.',
+   relon='יצירות שיצאו בלייבלים',
+   s3='האזנה וצפייה', h2c='טראקים מזוהים.', mixalt='יצירה של Xerox', mixspan='האזינו ב־Spotify ↗',
+   mixeye='Spotify · יותר מ־2.5 מיליון השמעות', mixh3='GRAVITY WAVES<br>INFECTED MUSHROOM REMIX',
+   mixp='הרמיקס של Infected Mushroom משנת 2017 לקלאסיקה של Xerox מתוך Freestyle — הטראק המושמע ביותר שלו, עם יותר מ־2.5 מיליון השמעות ב־Spotify.',
+   mixbtn='להאזנה ב־Spotify ↗', roweye='SoundCloud · Vertical Mode', rowh3='Vertical Mode ב־SoundCloud', rowa='להאזנה ב־SoundCloud ↗',
+   s4='פרויקטים ולייבל', p1eye='פרויקט · עם Volcano', p1p='הפרויקט של Xerox עם Volcano — מהשמות המובילים בעידן הפרוגרסיב פסייטראנס, עם שורה ארוכה של מקומות ראשונים ב־Beatport מ־2013 ועד היום.', p1a='להאזנה ל־Vertical Mode ↗',
+   p2eye='לייבל · מייסד שותף · ראש A&amp;R', p2p='הלייבל ש־Xerox הקים יחד עם אייל ינקוביץ׳ ז״ל — בית של הפסייטראנס הישראלי, שאת הסאונד שלו בסוף שנות ה־90 עזר להגדיר, ושבו הוא מוביל עד היום את ה־A&amp;R.', sig='יצירות מובילות', p2a='גלו את HOMmega ↗',
+   s5='תמיכה ותקשורת', supeye='רמיקסים ושיתופי פעולה', quote='״רק עבודה קשה מביאה הצלחה.״', qp='Xerox בריאיון ל־Psymedia על Vertical Mode ועל שלושה עשורים בפסייטראנס.', qa='לקריאת הריאיון ↗',
+   s6='הזמנת הופעות', h2d='בואו נרים<br>את הרחבה<span class="dot">.</span>', bookp='להזמנת הופעות של Xerox.',
+   bk1eye='הזמנת הופעות', bk1='אימייל להזמנות — יתווסף בקרוב', bk2eye='הלייבל והאמן', bk2b='Xerox ב־Beatport ↗',
+   foot=[('Spotify ↗', SP), ('Beatport ↗', BPA), ('Vertical Mode ↗', VM_SC)], top='חזרה לראש העמוד ↑',
+   sizes1='(max-width:700px) 42vw, (max-width:1000px) 32vw, 33vw'),
+}
+
+DL_HELPER = """<script>(function(){if(!window.claude||!claude.use)return;var dl=null;claude.use('downloads').then(function(d){dl=d}).catch(function(){});document.addEventListener('click',async function(e){var a=e.target.closest('a[download]');if(!a)return;e.preventDefault();if(!dl)return;try{var r=await fetch(a.getAttribute('href'));await dl.save({filename:a.getAttribute('download'),data:await r.blob()})}catch(err){}},true);})();</script>"""
+
+def page(k):
+    t = T[k]; i = 0 if k == 'en' else 1; P = t['P']; S = 'noopener noreferrer'
+    pdf = f'{P}{t["pdf"]}'
+    nav = t['nav']
+    en_cur = ' aria-current="page"' if k == 'en' else ''; he_cur = ' aria-current="page"' if k == 'he' else ''
+    stats = ''.join(f'<div><span>{a}</span><strong>{b}{(" <small>"+c+"</small>") if c else ""}</strong></div>' for a, b, c in t['stats'])
+    prose = ''.join(f'<p>{p}</p>' for p in t['prose'])
+    L = ''.join(card(r, i, P, t['sizes1']) for r in latest)
+    Tp = ''.join(card(r, i, P, t['sizes1']) for r in top)
+    foot = ''.join(f'<a href="{u}" target="_blank" rel="{S}">{n}</a>' for n, u in t['foot'])
+    return f'''<!DOCTYPE html><html lang="{t["lang"]}"{t["dir"]}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t["title"]}</title><meta name="claude:search" content="Electronic press kit for psytrance producer and DJ Xerox in English and Hebrew: biography, stats, latest and top Beatport releases, signature tracks, label and booking, with a PDF download. Dark near-black layout with gold accents and big bold headlines. Also called an EPK or artist press page."><meta name="description" content="{t["desc"]}"><meta name="theme-color" content="#080a0c"><meta property="og:type" content="website"><meta property="og:title" content="{t["title"]}"><meta property="og:description" content="{t["desc"]}"><meta property="og:image" content="{P}assets/og-1200x630.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="{P}style.css"><link rel="alternate" hreflang="en" href="{P}index.html"><link rel="alternate" hreflang="he" href="{P}he/index.html"></head><body> <a class="skip" href="#about">{t["skip"]}</a><header><a class="brand" href="#home">{t["brand"]}<span>{t["brandsub"]}</span></a><button class="menu" aria-expanded="false" aria-controls="navigation">{t["menu"]}</button><nav id="navigation" aria-label="{t["navlabel"]}"><a href="#about">{nav[0]}</a><a href="#music">{nav[1]}</a><a href="#mixes">{nav[2]}</a><a href="#label">{nav[3]}</a><a class="nav-book" href="#booking">{nav[4]}</a><a class="nav-pdf" href="{pdf}" download="{t["pdf"]}" type="application/pdf" aria-label="{t["pdfaria"]}">{nav[5]}</a></nav><div class="language-switch" role="group" aria-label="{t["langlabel"]}"><a href="{P}index.html" lang="en" hreflang="en"{en_cur}>English</a><a href="{P}he/index.html" lang="he" hreflang="he"{he_cur}>עברית</a></div></header> <main><section id="home" class="hero wrap"><div class="hero-copy"><p class="eyebrow gold">{t["eyebrow"]}</p><h1>{t["h1"]}</h1><p class="genre">{t["genre"]}</p><p class="intro">{t["intro"]}</p><div class="actions"><a class="button" href="#music">{t["b1"]}</a><a class="button outline" href="#booking">{t["b2"]}</a><a class="button pdf-action" href="{pdf}" download="{t["pdf"]}" type="application/pdf" aria-label="{t["pdfaria"]}">{t["b3"]}</a></div></div><div class="portrait"><img src="{P}assets/slice-1-640.webp" srcset="{P}assets/slice-1-640.webp 640w, {P}assets/slice-1-1200.webp 1200w" sizes="(max-width:700px) 95vw, (max-width:1000px) 75vw, 900px" alt="{t["portraitalt"]}" fetchpriority="high" width="640" height="906" loading="eager" decoding="async"></div><div class="hero-caption">{t["caption"]}</div></section> <div class="stats wrap">{stats}</div> <section id="about" class="section wrap"><p class="eyebrow"><b>01</b> — {t["s1"]}</p><div class="about-grid"><div><h2>{t["h2a"]}</h2><p class="large">{t["large"]}</p></div><div class="prose">{prose}</div></div><div class="live-photo"><img src="{P}assets/slice-2-640.webp" srcset="{P}assets/slice-2-640.webp 640w, {P}assets/slice-2-1280.webp 1280w" sizes="(max-width:700px) 100vw, (max-width:1000px) 95vw, 1200px" alt="{t["livealt"]}" loading="lazy" width="640" height="906" decoding="async"></div><div class="collaborators"><span class="eyebrow">{t["collab"]}</span><p>Infected Mushroom / Freeman / Illumination / Volcano</p></div></section> <section id="music" class="section wrap"><p class="eyebrow"><b>02</b> — {t["s2"]}</p><div class="section-title"><h2>{t["h2b"]}</h2><a href="{BPA}" target="_blank" rel="{S}">{t["full"]}</a></div><p class="seo-intro">{t["seo"]}</p><p class="eyebrow gold">{t["lab1"]}</p><div class="releases featured">{L}</div><p class="eyebrow catalogue-label">{t["lab2"]}</p><div class="releases featured">{Tp}</div><p class="stream-note">{t["note"]}</p></section> <div class="labels"><div class="wrap"><p class="eyebrow">{t["relon"]}</p><p>TIP <i>/</i> IBOGA <i>/</i> BLACK HOLE <i>/</i> ARMADA <i>/</i> SPIN TWIST <i>/</i> SACRED TECHNOLOGY <i>/</i> <span>HOMMEGA</span></p></div></div> <section id="mixes" class="section wrap"><p class="eyebrow"><b>03</b> — {t["s3"]}</p><h2>{t["h2c"]}</h2><div class="mix-feature"><a class="mix-image" href="{SP}" target="_blank" rel="{S}" aria-label="Gravity Waves — Spotify"><img src="{P}assets/slice-22-640.webp" srcset="{P}assets/slice-22-640.webp 640w, {P}assets/slice-22-1280.webp 1280w" sizes="(max-width:700px) 95vw, (max-width:1000px) 80vw, 700px" alt="{t["mixalt"]}" loading="lazy" width="640" height="361" decoding="async"><span>{t["mixspan"]}</span></a><div><p class="eyebrow gold">{t["mixeye"]}</p><h3>{t["mixh3"]}</h3><p>{t["mixp"]}</p><a class="button" href="{SP}" target="_blank" rel="{S}">{t["mixbtn"]}</a></div></div><div class="mix-row"><div><p class="eyebrow">{t["roweye"]}</p><h3>{t["rowh3"]}</h3></div><a href="{VM_SC}" target="_blank" rel="{S}">{t["rowa"]}</a></div></section> <section id="label" class="section wrap"><p class="eyebrow"><b>04</b> — {t["s4"]}</p><div class="two-columns"><article><p class="eyebrow gold">{t["p1eye"]}</p><h2>VERTICAL MODE.</h2><p>{t["p1p"]}</p><a href="{VM_SC}" target="_blank" rel="{S}">{t["p1a"]}</a></article><article><p class="eyebrow gold">{t["p2eye"]}</p><h2>HOMMEGA.</h2><p>{t["p2p"]}</p><p class="eyebrow">{t["sig"]}</p><p>Science Is God · Gravity Waves · 3D · Night Shift · Inspace</p><a href="{HOM}" target="_blank" rel="{S}">{t["p2a"]}</a></article></div></section> <section class="section wrap press"><p class="eyebrow"><b>05</b> — {t["s5"]}</p><div class="two-columns"><div><p class="eyebrow gold">{t["supeye"]}</p><p class="names">INFECTED MUSHROOM · FREEMAN · ILLUMINATION · VOLCANO · SPECTRA SONICS · TSUYOSHI SUZUKI · DETUNE · ZODIAC · VIRTUART</p></div><div><p class="eyebrow gold">Psymedia</p><blockquote>{t["quote"]}</blockquote><p>{t["qp"]}</p><a href="{PRESS}" target="_blank" rel="{S}">{t["qa"]}</a></div></div></section> <section id="booking" class="booking"><div class="wrap"><p class="eyebrow"><b>06</b> — {t["s6"]}</p><h2>{t["h2d"]}</h2><p class="large">{t["bookp"]}</p><div class="booking-contacts"><a href="mailto:moshekeinan@gmail.com"><span class="eyebrow">{t["bk1eye"]}</span><strong>moshekeinan@gmail.com ↗</strong></a><div><span class="eyebrow">{t["bk2eye"]}</span><a href="{HOM}" target="_blank" rel="{S}"><strong>HOMmega Productions ↗</strong></a><p><a href="{BPA}" target="_blank" rel="{S}">{t["bk2b"]}</a></p></div></div></div></section></main> <footer class="wrap"><a class="brand" href="#home">XEROX</a><div class="social">{foot}</div><p>© 2026 Xerox / HOMmega Productions</p><a href="#home">{t["top"]}</a></footer><script src="{P}script.js" defer></script>{DL_HELPER}</body></html>
+'''
+
+open('index.html', 'w').write(page('en'))
+open('he/index.html', 'w').write(page('he'))
+print('ok')
