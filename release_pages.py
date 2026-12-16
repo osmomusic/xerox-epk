@@ -142,7 +142,7 @@ def page(r):
 </section>
 <p class="az-print-url">{url}</p>
 <section class="az-preview" aria-label="Preview {e(r['title'])}"><iframe title="{e(r['title'])} on Spotify" src="https://open.spotify.com/embed/{r['embed']}?utm_source=generator&amp;theme=0" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></section>
-<footer class="az-footer"><a href="../../music/#releases">← All releases</a><a href="../../">More from Xerox ↗&#xFE0E;</a><span>{e(r['label'])} · {r['date']}</span><a href="../../">© 2026 Xerox / HOMmega Productions</a><span class="dev">Developed by <a href="mailto:rafi.osmo@gmail.com">OSMO Software</a></span></footer>
+<footer class="az-footer"><a href="../">← All releases</a><a href="../../">More from Xerox ↗&#xFE0E;</a><span>{e(r['label'])} · {r['date']}</span><a href="../../">© 2026 Xerox / HOMmega Productions</a><span class="dev">Developed by <a href="mailto:rafi.osmo@gmail.com">OSMO Software</a></span></footer>
 </main></div>
 <script>{JS}</script>
 </body></html>
