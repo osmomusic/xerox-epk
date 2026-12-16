@@ -168,7 +168,8 @@ for k in ['en','he']:
         ld_html='<nav class="legal-links" aria-label="'+('Legal' if k=='en' else 'מידע משפטי')+'">'+''.join(f'<a href="{R}{L}{p}"{" aria-current=\"page\"" if p==sub else ""}>{a if k=="en" else b}</a>' for p,a,b in LL)+'<a href="#" data-cookie-settings>'+('Cookie settings' if k=='en' else 'הגדרות עוגיות')+'</a></nav>'
         ft.append(BeautifulSoup(ld_html,'html.parser'))
         sr=soup.new_tag('meta'); sr['name']='site-root'; sr['content']='/'; soup.find('head').append(sr)
-        for js in ['consent.js','a11y.js']:
+        fxl=soup.new_tag('link',rel='stylesheet',href=R+'assets/fx.css'); soup.find('head').append(fxl)
+        for js in ['fx.js','consent.js','a11y.js']:
             t=soup.new_tag('script',src=R+'assets/'+js,defer=''); soup.find('head').append(t)
         hn=soup.find('nav',id='navigation'); ra=soup.new_tag('a',href=R+L+'releases/'); ra.string='Releases' if k=='en' else 'ריליסים'
         if sub=='releases/': ra['aria-current']='page'
